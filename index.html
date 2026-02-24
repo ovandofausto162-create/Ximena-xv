@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XV Años Ximena Yuliette</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg,#f7e7ce,#fff5e1);
+    text-align:center;
+    color:#7a1f2b;
+}
+
+header{
+    background: linear-gradient(45deg,#b22222,#d4af37);
+    color:white;
+    padding:40px 20px;
+}
+
+h1{
+    font-size:40px;
+    margin:10px 0;
+}
+
+.section{
+    padding:40px 20px;
+}
+
+.card{
+    background:white;
+    margin:20px auto;
+    padding:30px;
+    max-width:600px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.gold{
+    color:#d4af37;
+    font-weight:bold;
+}
+
+.countdown{
+    font-size:25px;
+    margin-top:20px;
+}
+
+.footer{
+    background:#7a1f2b;
+    color:white;
+    padding:20px;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Mis XV Años</h2>
+    <h1>Ximena Yuliette</h1>
+    <p>“Hoy dejo atrás mi niñez para comenzar una nueva etapa llena de sueños y esperanza.”</p>
+</header>
+
+<div class="section">
+    <div class="card">
+        <p>Con la bendición de Dios y el amor de mis padres:</p>
+        <p><strong>Sr. Carlos Armando Lezama Morales</strong><br>
+        <strong>Sra. Ismenia Aguilar Menéndez</strong></p>
+
+        <p>Y en compañía de mis padrinos de brindis:</p>
+        <p><strong>Dr. Carlos Bernabé Lezama Aguilar</strong><br>
+        <strong>Dra. Nahima Alejandra Palacios Chi</strong></p>
+
+        <p>Tengo el honor de invitarte a celebrar este día tan especial.</p>
+    </div>
+</div>
+
+<div class="section">
+    <div class="card">
+        <h2 class="gold">Detalles del Evento</h2>
+        <p><strong>Fecha:</strong> 05 de Abril del 2026</p>
+        <p><strong>Hora:</strong> 2:00 PM</p>
+        <p><strong>Lugar:</strong> Ganadera Local</p>
+        <p><strong>Vestimenta:</strong> Guapos y Guapas</p>
+        <p><strong>Colores sugeridos:</strong> Champán, Rojo y Dorado</p>
+        <p><strong>Lluvia de sobres</strong></p>
+    </div>
+</div>
+
+<div class="section">
+    <div class="card">
+        <h2 class="gold">Cuenta Regresiva</h2>
+        <div id="countdown" class="countdown"></div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>“Gracias por ser parte de este momento inolvidable.”</p>
+    <p>Te esperamos 💛</p>
+</div>
+
+<script>
+var eventDate = new Date("April 5, 2026 14:00:00").getTime();
+
+var x = setInterval(function() {
+    var now = new Date().getTime();
+    var distance = eventDate - now;
+
+    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML =
+    days + " días " + hours + " hrs " + minutes + " min " + seconds + " seg ";
+
+    if (distance < 0) {
+        clearInterval(x);
+        document.getElementById("countdown").innerHTML = "¡Es hoy!";
+    }
+}, 1000);
+</script>
+
+</body>
+</html>
